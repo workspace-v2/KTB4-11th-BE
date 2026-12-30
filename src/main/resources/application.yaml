@@ -1,6 +1,8 @@
 spring:
   config:
     import: optional:file:.env.local[.properties]
+  lifecycle:
+    timeout-per-shutdown-phase: 20s
   application:
     name: river_be
   data:
@@ -122,8 +124,16 @@ management:
   endpoint:
     health:
       show-details: never
+      probes:
+        enabled: true
+      group:
+        liveness:
+          include: livenessState
+        readiness:
+          include: readinessState,db,redis
 
 server:
+  shutdown: graceful
   tomcat:
     mbeanregistry:
       enabled: true
