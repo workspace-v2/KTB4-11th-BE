@@ -36,6 +36,12 @@ public interface AccountRepository extends JpaRepository<Account, Long> {
 
     Optional<Account> findByIdAndUserIdAndActiveTrue(Long accountId, Long userId);
 
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("select a from Account a where a.id = :accountId and a.user.id = :userId and a.active = true")
+    Optional<Account> findLockedByIdAndUserIdAndActiveTrue(
+            @org.springframework.data.repository.query.Param("accountId") Long accountId,
+            @org.springframework.data.repository.query.Param("userId") Long userId);
+
     // 과거 주문·매매 기록 조회는 활성 여부와 관계없이 소유권만 검사한다.
     Optional<Account> findByIdAndUserId(Long accountId, Long userId);
 

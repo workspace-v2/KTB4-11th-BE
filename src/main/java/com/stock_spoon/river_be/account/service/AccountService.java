@@ -107,7 +107,8 @@ public class AccountService {
         // 대결 생성과 일반 계좌 이름 변경도 같은 사용자 잠금을 사용한다.
         userRepository.findLockedById(userId).orElseThrow(() -> new AccountException(
                 HttpStatus.NOT_FOUND, "USER_NOT_FOUND", "사용자를 찾을 수 없습니다."));
-        var account = accountRepository.findByIdAndUserIdAndActiveTrue(accountId, userId)
+        // 이름 변경도 체결·비활성화와 같은 계좌 잠금을 사용해 자산의 과거 값을 덮어쓰지 않는다.
+        var account = accountRepository.findLockedByIdAndUserIdAndActiveTrue(accountId, userId)
                 .orElseThrow(() -> new AccountException(HttpStatus.NOT_FOUND,
                         "ACCOUNT_NOT_FOUND", "계좌를 찾을 수 없습니다."));
         String name = normalizeName(request.accountName());
