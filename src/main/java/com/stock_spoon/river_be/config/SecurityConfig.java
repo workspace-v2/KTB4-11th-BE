@@ -104,7 +104,8 @@ public class SecurityConfig {
                                 "/api/v3/api-docs/**", "/api/v3/api-docs.yaml").permitAll()
                         .requestMatchers(HttpMethod.GET, "/actuator/prometheus").permitAll()
                         .requestMatchers(SecurityConfig::isInternalErrorEndpointDispatch).permitAll()
-                        .requestMatchers(HttpMethod.GET, "/actuator/health").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/actuator/health",
+                                "/actuator/health/liveness", "/actuator/health/readiness").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/v1/auth/csrf").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/v1/auth/login",
                                 "/api/v1/auth/reissue", "/api/v1/auth/logout").permitAll()
